@@ -1,0 +1,120 @@
+Notre parcours — 9 phases
+Progression actuelle
+Phase 1 · Chapitre 4
+
+
+
+Première phase en cours, 3 chapitres validés sur 7 prévus.
+
+Phase 1 — Java Core
+Notre étape actuelle
+Objectif : maîtriser les fondamentaux de Java professionnel avant de commencer Spring Boot.
+Chapitre	Notions	Statut
+1. POO et encapsulation	Classes, objets, constructeurs, getters/setters
+2. Collections	List, Set, Map, HashMap, Generics	Partiellement
+3. Exceptions	Exception, RuntimeException, throw, throws, try/catch
+4. Streams et lambdas	filter, map, collect, Optional, références de méthodes	En cours
+5. Interfaces et polymorphisme	Interface, abstract, extends, implements	À faire
+6. Tests unitaires	JUnit 5, assertions, BeforeEach, assertThrows	À faire
+7. Qualité et outillage	Maven, Git, refactoring, conventions Java	À faire
+
+Livrable : un UserService fonctionnel, testé avec JUnit 5, sans Spring.
+Phase 2 — Spring Framework et Spring Boot
+Objectif : comprendre ce que Spring fait réellement.
+Chapitre	Notions
+1. Introduction à Spring	Framework, Spring vs Spring Boot
+2. IoC et injection de dépendances	Inversion of Control, Dependency Injection
+3. Beans et annotations	@Component, @Service, @Autowired, @Configuration
+4. Cycle de vie Spring	ApplicationContext, création et gestion des beans
+5. Spring MVC	Controller, Service, DispatcherServlet
+6. API REST	HTTP, GET, POST, PUT, DELETE, JSON
+7. Première API	UserController + UserService
+
+Livrable : notre première API HTTP Turbo Transcendance.
+Phase 3 — JPA, Hibernate et PostgreSQL
+Chapitre	Notions
+1. SQL et bases relationnelles	Tables, clés primaires, étrangères, jointures
+2. PostgreSQL	Installation, configuration, requêtes
+3. ORM et Hibernate	Mapping objet-relationnel
+4. JPA	Entity, ID, génération des identifiants
+5. Spring Data JPA	Repository, JpaRepository
+6. Relations	OneToMany, ManyToOne, ManyToMany
+7. Transactions	@Transactional, ACID
+8. Migrations	Flyway, versionnement du schéma
+
+Livrable : utilisateurs persistés dans PostgreSQL.
+Phase 4 — Architecture backend professionnelle
+Chapitre	Notions
+1. Architecture en couches	Controller, Service, Repository
+2. DTO	Request/Response DTO
+3. Mapping	Conversion Entity ↔ DTO, MapStruct
+4. Validation	Jakarta Validation, @Valid
+5. Gestion des erreurs	@ControllerAdvice, réponses HTTP
+6. Tests backend	JUnit 5, Mockito, tests d'intégration
+7. Clean Code et SOLID	Responsabilité unique, dépendances, maintenabilité
+
+Livrable : backend Turbo Transcendance structuré et testé.
+Phase 5 — Sécurité backend
+Chapitre	Notions
+1. Fondamentaux	Authentification vs autorisation
+2. Spring Security	Filter Chain, SecurityContext
+3. Mots de passe	Hash, salt, BCrypt
+4. JWT	Access token, claims, signature
+5. Authentification REST	/register, /login, /me
+6. Autorisations	Roles, permissions, protection des routes
+7. Sécurité applicative	OWASP Top 10, CORS, CSRF, injections
+8. Tests de sécurité	Contrôle des accès et cas d'échec
+
+Livrable : système d'authentification sécurisé.
+Phase 6 — Frontend React + TypeScript
+Chapitre	Notions
+1. TypeScript	Types, interfaces, generics
+2. React	JSX, composants, props
+3. State et hooks	useState, useEffect
+4. Routing	React Router, routes protégées
+5. Formulaires	Saisie, validation, erreurs
+6. API HTTP	Fetch/Axios, async/await
+7. Authentification frontend	Login, session, gestion des tokens
+8. Tests frontend	Vitest, React Testing Library
+
+Livrable : inscription, connexion et dashboard reliés au backend.
+Phase 7 — Fonctionnalités Turbo Transcendance
+Chapitre	Notions
+1. Conception métier	Cahier des charges, user stories
+2. Profils utilisateurs	Gestion et édition de profil
+3. Relations entre utilisateurs	Amis, invitations, statuts
+4. Architecture du jeu	Logique métier, gestion des parties
+5. WebSocket	Communication bidirectionnelle
+6. Temps réel	Synchronisation, événements
+7. Fonctionnalités avancées	Modules retenus dans le cahier des charges
+8. Tests end-to-end	Parcours complets utilisateur
+
+Livrable : application Turbo Transcendance fonctionnelle selon les modules choisis.
+Phase 8 — DevOps
+Chapitre	Notions
+1. Linux	Terminal, processus, permissions, services
+2. Réseaux	TCP/IP, ports, DNS, HTTP, HTTPS
+3. Docker	Images, conteneurs, Dockerfile
+4. Docker Compose	Services, volumes, réseaux
+5. Nginx	Reverse proxy, configuration
+6. TLS/HTTPS	Certificats, Let's Encrypt
+7. Git avancé	Branches, pull requests, stratégies
+8. CI/CD	GitHub Actions, build, tests, déploiement
+9. VPS	Hébergement et déploiement sur Hetzner
+10. Observabilité	Logs, métriques, supervision
+
+Livrable : application déployée avec pipeline CI/CD.
+Phase 9 — DevSecOps
+Chapitre	Notions
+1. DevSecOps	Shift Left, sécurité du SDLC
+2. Sécurité des dépendances	SCA, CVE, Dependabot
+3. SAST	Analyse statique, Semgrep, SonarQube
+4. DAST	OWASP ZAP, tests dynamiques
+5. Secrets	Variables sensibles, gestion des secrets
+6. Sécurité Docker	Scans d'images, utilisateurs non-root
+7. Supply Chain	SBOM, signatures, provenance
+8. Kubernetes	Pods, Deployments, Services, Ingress
+9. Sécurité Kubernetes	RBAC, NetworkPolicies, Pod Security
+10. Pipeline DevSecOps	Automatisation des contrôles de sécurité
+
+Livrable : Turbo Transcendance sécurisé, supervisé et déployé automatiquement.
