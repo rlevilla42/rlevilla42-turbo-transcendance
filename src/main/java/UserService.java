@@ -10,7 +10,7 @@ public class UserService {
     public void addUser(User user) {
         if (userRepository.findById(user.getId()).isPresent()) {
             throw new UserAlreadyExistsException("User " +user.getId() + " already exist. so addUser imposible");
-        } else if (UserServiceUtils.isEmailAlreadyExist(user, userRepository)) {
+        } else if (isEmailAlreadyExist(user, userRepository)) {
             throw new EmailAlreadyExistException("Email already exist.");
         }
         this.userRepository.save(user);
@@ -30,5 +30,10 @@ public class UserService {
             throw new UserNotFoundException("User " + id + "not find. so impossible to delete");
         }
         this.userRepository.deleteById(id);
+    }
+
+    public static boolean isEmailAlreadyExist(User user, UserRepository userRepository) {
+        return userRepository.findAll().stream().anyMatch(userIndex -> userIndex.getEmail()
+                .equalsIgnoreCase(user.getEmail()));
     }
 }

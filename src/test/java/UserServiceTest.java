@@ -85,4 +85,16 @@ public class UserServiceTest {
         User user2 = new User("John", "john@gmail.com");
         assertThrows(UserNotFoundException.class, () -> userService.deleteUser(user2.getId()));
     }
+
+    @Test
+    void shouldRejectEmailIgnoringCase() {
+        User user1 = new User("John", "John@gmail.com");
+        User user2 = new User("Jane", "Jane@gmail.com");
+        userService.addUser(user1);
+        userService.addUser(user2);
+
+        assertEquals(userRepository.findAll().size(), 2);
+        assertNotEquals(userService.isEmailAlreadyExist(user1, userRepository), false);
+        assertNotEquals(userService.isEmailAlreadyExist(user2, userRepository), false);
+    }
 }
