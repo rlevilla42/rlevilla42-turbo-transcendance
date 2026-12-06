@@ -1,39 +1,32 @@
-import java.util.List;
-import java.util.Optional;
+import config.AppConfig;
+import model.User;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+import service.UserService;
 
 public class Main {
 
     public static void main(String[] args) {
-        UserRepository userRepository = new InMemoryUserRepository();
-        UserService userService = new UserService(userRepository);
+        AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext(AppConfig.class);
+        UserService userService = context.getBean(UserService.class);
 
-        User user1 = new User("Joe", "Joe@gmail.com");
-        User user2 = new User("Jane", "Jane@gmail.com");
-        User user3 = new User("John", "John@gmail.com");
+//        model.User user1 = new model.User("John", "John@gmail.com");
+//        model.User user2 = new model.User("Jane", "Jane@gmail.com");
+//        model.User user3 = new model.User("Alice", "Alice@gmail.com");
+        userService.addUser(new User("John", "John@gmail.com"));
+        userService.addUser(new User("Jane", "Jane@gmail.com"));
+        userService.addUser(new User("Alice", "Alice@gmail.com"));
 
-        userService.addUser(user1);
-        userService.addUser(user2);
-        userService.addUser(user3);
-
-        System.out.println(userService.getAllUsers());
-
-        try {
-            User user2IfExist = userService.getUserById(2L);
-            userService.deleteUser(user2IfExist.getId());
-        } catch (UserNotFoundException e) {
-            System.out.println(e.getMessage());
-        }
-
-        try {
-            userService.getUserById(2L);
-        } catch (UserNotFoundException e) {
-            System.out.println(e.getMessage());
-        }
-
-        try {
-            userService.addUser(user1);
-        } catch (UserAlreadyExistsException e) {
-            System.out.println(e.getMessage());
-        }
+        userService.getAllUsers()
+                .forEach(user ->
+                        System.out.println("Voici le user " + user.getId() + " qui s'appelle " + user.getUsername()));
+        userService.deleteUser(userService.getAllUsers()
+                .stream()
+                .filter(user -> user.getUsername()
+                        .equals("John"))
+                .findFirst().get().getId());
+        userService.getAllUsers()
+                .forEach(user ->
+                        System.out.println("Apres delete ! Voici le user " + user.getId() + " qui s'appelle " + user.getUsername()));
+        context.close();
     }
 }

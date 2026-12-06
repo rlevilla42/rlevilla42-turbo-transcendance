@@ -1,3 +1,5 @@
+package repository;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -24,5 +26,11 @@ public class InMemoryUserRepository implements UserRepository {
     @Override
     public void deleteById(Long id) {
         users.remove(id);
+    }
+
+    @Override
+    public boolean isEmailAlreadyExist(String email) {
+        return users.values().stream()
+                .anyMatch(u -> u.getEmail().equalsIgnoreCase(email));
     }
 }

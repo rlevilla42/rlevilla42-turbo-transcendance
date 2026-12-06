@@ -1,3 +1,5 @@
+package model;
+
 public class User {
 
     private static Long nextId = 1L;
@@ -30,10 +32,15 @@ public class User {
 
     @Override
     public String toString() {
-        return "User{" +
+        return "model.User{" +
                 "id=" + id +
                 ", username='" + username + '\'' +
                 ", email='" + email + '\'' +
                 '}';
     }
+
+//    @Override
+//    public model.User equals() {
+//
+//    }
 }

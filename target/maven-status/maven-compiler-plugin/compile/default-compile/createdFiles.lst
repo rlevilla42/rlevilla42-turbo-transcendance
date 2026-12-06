@@ -1,0 +1,7 @@
+UserNotFoundException.class
+UserService.class
+Main.class
+InMemoryUserRepository.class
+User.class
+UserRepository.class
+UserAlreadyExistsException.class
